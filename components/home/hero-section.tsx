@@ -71,7 +71,7 @@ export default function Hero() {
     <section
       ref={ref}
       onPointerMove={move}
-      className='relative isolate flex h-[90svh] flex-col overflow-hidden bg-[#F6B93E]'
+      className='relative isolate flex lg:h-[90svh] flex-col overflow-hidden bg-[#F6B93E]'
     >
       {/* Background texture */}
       <div
@@ -186,7 +186,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT: PORTRAIT PANEL */}
-        <div className='relative mx-auto aspect-[960/1050] h-[min(60svh,30rem)] max-lg:hidden'>
+        <div className='relative mx-auto aspect-960/1050 h-[min(60svh,30rem)] '>
           <motion.div className='absolute inset-0' style={{ y }}>
             <div className='box relative h-full overflow-hidden bg-[#F7E64B]'>
               <div
@@ -213,7 +213,7 @@ export default function Hero() {
           {/* Interactive engineering bubble */}
           <button
             type='button'
-            className='bubble text-base! layer absolute -left-10 -top-5 z-10 md:max-w-45 text-left'
+            className='bubble text-[13px]! sm:text-base! layer absolute -left-4 md:-left-10 -top-5 z-10 max-w-30 md:max-w-45 text-left'
             style={D(20)}
             onClick={() => setI((n) => (n + 1) % LINES.length)}
             aria-live='polite'

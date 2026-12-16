@@ -20,7 +20,7 @@ export default function Skills() {
         {/* Section heading */}
         <div className='max-w-4xl'>
           <p className='mb-5 text-sm font-bold uppercase tracking-[0.2em] text-[#FF6338]'>
-            02 / Technical Expertise
+            Technical Expertise
           </p>
 
           <h2 className='display text-[clamp(2.6rem,7vw,6rem)] leading-[0.95]'>

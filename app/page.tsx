@@ -12,11 +12,11 @@ export default function HomePage() {
     <>
       <Hero />
       <Marquee />
+      <Capabilities />
       <CareerAtAGlance />
-      <WhyMe />
       <Skills />
       <FeaturedWork />
-      {/* <Manifesto /> */}
+      {/* <WhyMe /> */}
     </>
   )
 }
