@@ -59,3 +59,227 @@ body {
   );
   background-size: 14px 14px;
 }
+
+@import 'tailwindcss';
+:root {
+  --cobalt: #3155ff;
+  --orange: #ff6338;
+  --yellow: #f7e64b;
+  --pink: #ff4f91;
+  --ink: #171717;
+  --paper: #f6f0e6;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--pink);
+  color: #fff;
+}
+:focus-visible {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.display {
+  font-family: Syne, 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.comic {
+  font-family: Bangers, Impact, sans-serif;
+  letter-spacing: 0.05em;
+}
+.halftone {
+  background-image: radial-gradient(var(--ink) 1.3px, transparent 1.8px);
+  background-size: 10px 10px;
+}
+.halftone-fade {
+  mask-image: linear-gradient(120deg, #000, transparent 70%);
+}
+.outline {
+  -webkit-text-stroke: 3px var(--ink);
+  color: transparent;
+}
+.box {
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  background: #fff;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 3px solid var(--ink);
+  padding: 0.9rem 1.5rem;
+  font-family: Bangers, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition:
+    box-shadow 0.12s,
+    translate 0.12s,
+    background 0.2s;
+  cursor: pointer;
+}
+.btn:active {
+  box-shadow: 0 0 0 var(--ink);
+  translate: 6px 6px;
+}
+.btn-a {
+  background: var(--orange);
+  color: #fff;
+}
+.btn-a:hover {
+  background: var(--cobalt);
+}
+.btn-b {
+  background: #fff;
+}
+.btn-b:hover {
+  background: var(--pink);
+  color: #fff;
+}
+.layer {
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--d, 0) * 1px),
+    calc(var(--my, 0) * var(--d, 0) * 1px),
+    0
+  );
+}
+.bob {
+  animation: bob 5s ease-in-out infinite;
+}
+.bob2 {
+  animation: bob 7s ease-in-out -2s infinite reverse;
+}
+@keyframes bob {
+  50% {
+    translate: 0 -16px;
+    rotate: 3deg;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes march {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pulse {
+  50% {
+    scale: 1.8;
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.march {
+  display: flex;
+  width: max-content;
+  animation: march 28s linear infinite;
+}
+.tilt {
+  transform: perspective(900px) rotateY(calc(var(--mx, 0) * 9deg))
+    rotateX(calc(var(--my, 0) * -5deg));
+  transition: transform 0.15s;
+}
+.portrait img {
+  mask-image: radial-gradient(
+    ellipse 60% 66% at 50% 42%,
+    #000 52%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 60% 66% at 50% 42%,
+    #000 52%,
+    transparent 100%
+  );
+}
+.bubble {
+  position: relative;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 0.7rem 1rem;
+  font-family: Bangers, sans-serif;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  bottom: -22px;
+  border: 11px solid transparent;
+  border-top: 20px solid var(--ink);
+}
+.ktitle span {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.3, 2, 0.5, 1);
+}
+.ktitle:hover span {
+  transform: translateY(calc(sin(var(--i) * 1.3rad) * -0.14em))
+    rotate(calc(sin(var(--i) * 2rad) * 7deg));
+}
+.pt {
+  position: relative;
+  display: inline-block;
+}
+.pt::before {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  color: var(--pink);
+  translate: 0 0;
+  transition: translate 0.2s;
+  z-index: -1;
+  -webkit-text-stroke: 0;
+}
+.card:hover .pt::before,
+.card:focus-visible .pt::before {
+  translate: 7px 7px;
+}
+.nav-u {
+  background: linear-gradient(var(--pink), var(--pink)) 0 100%/0 5px no-repeat;
+  transition: background-size 0.25s;
+}
+.nav-u:hover,
+.nav-u[aria-current='page'] {
+  background-size: 100% 5px;
+}
+.flap {
+  transform-origin: top;
+  transition: transform 0.5s;
+}
+.contact:focus-within .flap {
+  transform: rotateX(180deg);
+}
+.contact:focus-within .letter {
+  translate: 0 -40px;
+}
+.letter {
+  transition: translate 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

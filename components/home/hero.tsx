@@ -6,7 +6,7 @@ import { TransitionLink } from '@/components/layout/page-transition'
 
 const HERO_IMAGE = '/hero.jpg'
 
-export function Hero() {
+export function HeroTheOldOne() {
   const ref = useRef<HTMLDivElement>(null)
   const [style, setStyle] = useState<React.CSSProperties>({})
   const [broken, setBroken] = useState(false)
