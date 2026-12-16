@@ -65,12 +65,13 @@ export default function Hero() {
     el.style.setProperty('--my', String((e.clientY - r.top) / r.height - 0.5))
   }
 
+  const MARK_COLORS = ['#10938C', '#F6B93E', '#FF3D8A', '#10938C']
+
   return (
     <section
       ref={ref}
       onPointerMove={move}
-      style={{ '--nav-h': '-5rem' } as CSSProperties}
-      className='relative isolate flex h-svh flex-col overflow-hidden bg-[#F7E64B] pt-[var(--nav-h)]'
+      className='relative isolate flex h-[90svh] flex-col overflow-hidden bg-[#F6B93E]'
     >
       {/* Background texture */}
       <div
@@ -78,7 +79,7 @@ export default function Hero() {
         style={D(-12)}
       />
 
-      <div className='mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-center gap-10 bg-[#F7E64B] px-5 lg:grid-cols-[1.15fr_1fr]'>
+      <div className='mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-center gap-10 bg-[#F6B93E] px-5 lg:grid-cols-[1.15fr_1fr]'>
         {/* LEFT: HERO CONTENT */}
         <div className='relative z-10'>
           {/* Availability */}
@@ -147,13 +148,19 @@ export default function Hero() {
           {/* Actions */}
           <div className='mt-[clamp(1.25rem,4svh,2.25rem)] flex flex-wrap items-center gap-x-6 gap-y-4'>
             <Magnetic>
-              <Link href='#work' className='btn btn-a'>
+              <Link
+                href='#work'
+                className='btn sm:text-[1.5rem] text-[1rem] btn-a'
+              >
                 Explore my work ↗
               </Link>
             </Magnetic>
 
             <Magnetic>
-              <Link href='/contact' className='btn btn-b'>
+              <Link
+                href='/contact'
+                className='btn sm:text-[1.5rem] text-[1rem] btn-b'
+              >
                 Let's connect
               </Link>
             </Magnetic>
@@ -206,8 +213,8 @@ export default function Hero() {
           {/* Interactive engineering bubble */}
           <button
             type='button'
-            className='bubble layer absolute -left-10 -top-5 z-10 max-w-[13rem] text-left'
-            style={D(26)}
+            className='bubble text-base! layer absolute -left-10 -top-5 z-10 md:max-w-45 text-left'
+            style={D(20)}
             onClick={() => setI((n) => (n + 1) % LINES.length)}
             aria-live='polite'
             aria-label={`Engineering statement: ${LINES[i]}. Click to see another.`}
